@@ -1,5 +1,4 @@
 import java.awt.*;
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 public class Player {
@@ -15,6 +14,20 @@ public class Player {
     private ArrayList<Skill> skills;
     private ArrayList<Powerup> currentPowerup;
     private ArrayList<Powerup> storedPowerup;
+
+    public Player(int playerID, String username, Color colour, int x, int y, Direction direction, boolean alive, ArrayList<Point> territory, ArrayList<Skill> skills, ArrayList<Powerup> currentPowerup, ArrayList<Powerup> storedPowerup) {
+        this.playerID = playerID;
+        this.username = username;
+        this.colour = colour;
+        this.x = x;
+        this.y = y;
+        this.direction = direction;
+        this.alive = alive;
+        this.territory = territory;
+        this.skills = skills;
+        this.currentPowerup = currentPowerup;
+        this.storedPowerup = storedPowerup;
+    }
 
     public int getPlayerID() {
         return playerID;
@@ -104,17 +117,32 @@ public class Player {
         this.storedPowerup = storedPowerup;
     }
 
-    public Player(int playerID, String username, Color colour, int x, int y, Direction direction, boolean alive, ArrayList<Point> territory, ArrayList<Skill> skills, ArrayList<Powerup> currentPowerup, ArrayList<Powerup> storedPowerup) {
-        this.playerID = playerID;
-        this.username = username;
-        this.colour = colour;
-        this.x = x;
-        this.y = y;
-        this.direction = direction;
-        this.alive = alive;
-        this.territory = territory;
-        this.skills = skills;
-        this.currentPowerup = currentPowerup;
-        this.storedPowerup = storedPowerup;
+    public void move(){
+
     }
+
+    public void changeDir(Direction direction){
+
+    }
+
+    public void eliminate(){
+
+    }
+
+    public void collectPowerup(Powerup powerup){
+
+    }
+
+    public void upgradeSkill(Skill skill){
+
+    }
+
+    public void usePowerup(Powerup powerup){
+
+    }
+
+    enum Direction{
+        NORTH, EAST, SOUTH, WEST;
+    }
+
 }

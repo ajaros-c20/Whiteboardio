@@ -1,3 +1,5 @@
+import java.awt.*;
+
 public class GameMap {
 
     private int width;
@@ -33,4 +35,22 @@ public class GameMap {
         this.height = height;
         this.grid = grid;
     }
+
+    public boolean isWithinMap(int x, int y){
+
+    }
+
+    public int getTileOwner(int x, int y){
+
+    }
+
+    public void setTileOwner(int x, int y, int playerID){
+
+    }
+
+    public Point getRandEmptyTile(){
+
+    }
+
+
 }

@@ -5,6 +5,14 @@ public class Skill {
     private int level;
     private int maxLevel;
 
+    public Skill(String name, String description, int level, int maxLevel, double upgradeValue) {
+        this.name = name;
+        this.description = description;
+        this.level = level;
+        this.maxLevel = maxLevel;
+        this.upgradeValue = upgradeValue;
+    }
+
     public double getUpgradeValue() {
         return upgradeValue;
     }
@@ -47,11 +55,12 @@ public class Skill {
 
     private double upgradeValue;
 
-    public Skill(String name, String description, int level, int maxLevel, double upgradeValue) {
-        this.name = name;
-        this.description = description;
-        this.level = level;
-        this.maxLevel = maxLevel;
-        this.upgradeValue = upgradeValue;
+    public void upgrade(){
+
     }
+
+    public double getEffect(){
+
+    }
+
 }

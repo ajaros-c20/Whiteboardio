@@ -9,6 +9,15 @@ public class Game {
     private int currentRound;
     private boolean gameRunning;
 
+    public Game(ArrayList<Player> player, GameMap gameMap, ArrayList<Round> rounds, GameSettings settings, int currentRound, boolean gameRunning) {
+        this.player = player;
+        this.gameMap = gameMap;
+        this.rounds = rounds;
+        this.settings = settings;
+        this.currentRound = currentRound;
+        this.gameRunning = gameRunning;
+    }
+
 
     public ArrayList<Player> getPlayer() {
         return player;
@@ -58,12 +67,29 @@ public class Game {
         this.gameRunning = gameRunning;
     }
 
-    public Game(ArrayList<Player> player, GameMap gameMap, ArrayList<Round> rounds, GameSettings settings, int currentRound, boolean gameRunning) {
-        this.player = player;
-        this.gameMap = gameMap;
-        this.rounds = rounds;
-        this.settings = settings;
-        this.currentRound = currentRound;
-        this.gameRunning = gameRunning;
+    public void startGame(){
+
     }
+
+    public void endGame(){
+
+    }
+
+    public void startNextRound(){
+
+    }
+
+    public Player calculateWinner(){
+
+
+    }
+
+    public void updateGame(){
+
+    }
+
+
+
+
+
 }

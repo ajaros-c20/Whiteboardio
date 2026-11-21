@@ -6,6 +6,14 @@ public class Round {
     private Player winner;
     private boolean roundFinished;
 
+    public Round(int roundNumber, int duration, int timeRemaining, Player winner, boolean roundFinished) {
+        this.roundNumber = roundNumber;
+        this.duration = duration;
+        this.timeRemaining = timeRemaining;
+        this.winner = winner;
+        this.roundFinished = roundFinished;
+    }
+
     public int getRoundNumber() {
         return roundNumber;
     }
@@ -46,11 +54,22 @@ public class Round {
         this.roundFinished = roundFinished;
     }
 
-    public Round(int roundNumber, int duration, int timeRemaining, Player winner, boolean roundFinished) {
-        this.roundNumber = roundNumber;
-        this.duration = duration;
-        this.timeRemaining = timeRemaining;
-        this.winner = winner;
-        this.roundFinished = roundFinished;
+    public void startRound(){
+
     }
+
+    public void endRound(){
+
+    }
+
+    public void updateTimer(){
+
+    }
+
+    public void calculateScores(){
+
+    }
+
+
+
 }

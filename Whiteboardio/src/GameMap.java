@@ -1,17 +1,18 @@
 import java.awt.*;
+import java.util.Random;
 
 public class GameMap {
 
-    private int width;
-    private int height;
-    private int[][] grid;
+    private static int width;
+    private static int height;
+    private static int[][] grid;
 
     public int getWidth() {
         return width;
     }
 
     public void setWidth(int width) {
-        this.width = width;
+        GameMap.width = width;
     }
 
     public int getHeight() {
@@ -19,7 +20,7 @@ public class GameMap {
     }
 
     public void setHeight(int height) {
-        this.height = height;
+        GameMap.height = height;
     }
 
     public int[][] getGrid() {
@@ -27,29 +28,47 @@ public class GameMap {
     }
 
     public void setGrid(int[][] grid) {
-        this.grid = grid;
+        GameMap.grid = grid;
     }
 
     public GameMap(int width, int height, int[][] grid) {
-        this.width = width;
-        this.height = height;
-        this.grid = grid;
+        GameMap.width = width;
+        GameMap.height = height;
+        GameMap.grid = grid;
     }
 
-    public boolean isWithinMap(int x, int y){
-
-    }
-
-    public int getTileOwner(int x, int y){
+    public static boolean isWithinMap(int x, int y){
+        return (x < width && x >= 0)  && (y < height && y >= 0);
 
     }
 
-    public void setTileOwner(int x, int y, int playerID){
+    public static int getTileOwner(int x, int y){
+        if (!isWithinMap(x,y)){
+            return -1;
+        } else{
+            return grid[y][x];
+        }
+    }
+
+    public static void setTileOwner(int x, int y, int playerID){
+        if (isWithinMap(x,y)){
+            grid[y][x] = playerID;
+        }
 
     }
 
     public Point getRandEmptyTile(){
+        Random rand = new Random();
+        for (int tryInstance = 0; tryInstance < height * width; tryInstance ++ ){
+            int randomX = rand.nextInt(width);
+            int randomY = rand.nextInt(height);
+            if (isWithinMap(randomX, randomY) && grid[randomY][randomX] == 0){
+                return new Point(randomX, randomY);
+            }
 
+        }
+
+        return null;
     }
 
 

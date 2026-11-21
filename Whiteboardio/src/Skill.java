@@ -61,6 +61,7 @@ public class Skill {
 
     public double getEffect(){
 
+
     }
 
 }

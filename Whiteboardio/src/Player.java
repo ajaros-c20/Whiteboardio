@@ -1,7 +1,8 @@
 import java.awt.*;
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class Player {
+public class Player implements Serializable {
 
     private int playerID;
     private String username;
@@ -10,12 +11,14 @@ public class Player {
     private int y;
     private Direction direction;
     private boolean alive;
+    private int score;
     private ArrayList<Point> territory;
+    private ArrayList<Point> trail;
     private ArrayList<Skill> skills;
     private ArrayList<Powerup> currentPowerup;
     private ArrayList<Powerup> storedPowerup;
 
-    public Player(int playerID, String username, Color colour, int x, int y, Direction direction, boolean alive, ArrayList<Point> territory, ArrayList<Skill> skills, ArrayList<Powerup> currentPowerup, ArrayList<Powerup> storedPowerup) {
+    public Player(int playerID, String username, Color colour, int x, int y, Direction direction, boolean alive, int score, ArrayList<Point> territory, ArrayList<Point> trail, ArrayList<Skill> skills, ArrayList<Powerup> currentPowerup, ArrayList<Powerup> storedPowerup) {
         this.playerID = playerID;
         this.username = username;
         this.colour = colour;
@@ -23,10 +26,32 @@ public class Player {
         this.y = y;
         this.direction = direction;
         this.alive = alive;
-        this.territory = territory;
-        this.skills = skills;
-        this.currentPowerup = currentPowerup;
-        this.storedPowerup = storedPowerup;
+        this.score = score;
+        if (territory != null){
+            this.territory = territory;
+        } else{
+            this.territory = new ArrayList<>();
+        }
+        if (trail != null){
+            this.trail = trail;
+        } else{
+            this.trail = new ArrayList<>();
+        }
+        if (skills != null){
+            this.skills = skills;
+        } else{
+            this.skills = new ArrayList<>();
+        }
+        if (currentPowerup != null){
+            this.currentPowerup = currentPowerup;
+        } else{
+            this.currentPowerup = new ArrayList<>();
+        }
+        if (storedPowerup != null){
+            this.storedPowerup = storedPowerup;
+        } else{
+            this.storedPowerup = new ArrayList<>();
+        }
     }
 
     public int getPlayerID() {
@@ -117,27 +142,103 @@ public class Player {
         this.storedPowerup = storedPowerup;
     }
 
+    public int getScore() {
+        return score;
+    }
+
+    public void setScore(int score) {
+        this.score = score;
+    }
+
+    public ArrayList<Point> getTrail() {
+        return trail;
+    }
+
+    public void setTrail(ArrayList<Point> trail) {
+        this.trail = trail;
+    }
+
     public void move(){
+        if (direction == null || !alive){
+            return;
+        }
+
+        switch (direction){
+            case EAST -> x += 1;
+            case WEST -> x -= 1;
+            case NORTH -> y-= 1;
+            case SOUTH -> y += 1;
+        }
+
+        if (!GameMap.isWithinMap(x,y)){
+            eliminate();
+            return;
+        }
+
+        Point currentPos = new Point(x,y);
+        if (GameMap.getTileOwner(x, y) != playerID){
+            boolean inTrail = trail.stream().anyMatch(p -> p.x == currentPos.x && p.y == currentPos.y);
+            if (!inTrail){
+                trail.add(currentPos);
+            }
+
+        }
+
 
     }
 
     public void changeDir(Direction direction){
+        if (direction == null){
+            return;
+        }
+
+        if (this.direction == Direction.EAST && direction == Direction.WEST) return;
+        if (this.direction == Direction.WEST && direction == Direction.EAST) return;
+        if (this.direction == Direction.NORTH && direction == Direction.SOUTH) return;
+        if (this.direction == Direction.SOUTH && direction == Direction.NORTH) return;
+        this.direction = direction;
+
 
     }
 
     public void eliminate(){
+        this.alive = false;
+        this.trail.clear();
+
+        for (Point p: getTerritory()){
+            if (GameMap.getTileOwner(p.x, p.y) == getPlayerID()){
+                GameMap.setTileOwner(p.x, p.y, 0);
+            }
+        }
 
     }
 
     public void collectPowerup(Powerup powerup){
+        if (powerup == null){
+            return;
+        }
+        storedPowerup.add(powerup);
 
     }
 
     public void upgradeSkill(Skill skill){
+        if (skill == null){
+            return;
+        }
+        skills.add(skill);
+
+
 
     }
 
     public void usePowerup(Powerup powerup){
+        if (powerup == null){
+            return;
+        }
+
+        storedPowerup.remove(powerup);
+        currentPowerup.clear();
+        currentPowerup.add(powerup);
 
     }
 

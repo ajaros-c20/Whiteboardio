@@ -1,4 +1,6 @@
-public class NetworkMessage {
+import java.io.Serializable;
+
+public class NetworkMessage implements Serializable {
 
     private MessageType type;
     private int playerID;
@@ -34,11 +36,15 @@ public class NetworkMessage {
         this.data = data;
     }
 
-    public MessageType getType(){
-
-    }
-
     enum MessageType{
-
+        JOIN,
+        KICK,
+        LOBBY_UPDATE,
+        START_GAME,
+        INPUT,
+        STATE_UPDATE,
+        SKILL_SELECT,
+        GAME_END,
+        ROUND_END
     }
 }

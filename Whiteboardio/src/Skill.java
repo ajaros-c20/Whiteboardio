@@ -1,4 +1,6 @@
-public class Skill {
+import java.io.Serializable;
+
+public class Skill implements Serializable {
 
     private String name;
     private String description;
@@ -56,10 +58,14 @@ public class Skill {
     private double upgradeValue;
 
     public void upgrade(){
+        if (level < maxLevel){
+            level++;
+        }
 
     }
 
     public double getEffect(){
+        return level * upgradeValue;
 
 
     }

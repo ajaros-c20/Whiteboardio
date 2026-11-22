@@ -1,4 +1,6 @@
-public class Powerup {
+import java.io.Serializable;
+
+public class Powerup implements Serializable {
 
     private int powerupID;
     private PowerupType type;
@@ -75,14 +77,36 @@ public class Powerup {
     }
 
     public void activate(Player player){
+        if (type == null || player == null){
+            return;
+        }
+        this.stored = false;
+        if (player.getCurrentPowerup() != null){
+            player.getCurrentPowerup().remove(this);
+            player.getCurrentPowerup().add(this);
+
+        }
+
+        if (player.getStoredPowerup() != null){
+            player.getStoredPowerup().remove(this);
+
+        }
 
     }
 
     public void deactivate(Player player){
+        this.duration = 0;
+        if (player != null && player.getCurrentPowerup() != null){
+            player.getCurrentPowerup().remove(this);
+
+        }
 
     }
 
     enum PowerupType{
+        SPEED_INCREASE,
+        SCORE_MULT,
+        EXTRA_LIFE
 
     }
 }
